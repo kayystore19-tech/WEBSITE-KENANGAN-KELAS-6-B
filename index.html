@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Kelas 6B Kita</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap');
+        
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            transition: background 0.5s ease; 
+        }
+        
+        .fade-in { 
+            animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1); 
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-bg {
+            background: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.75)), url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #6366f1; }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .hover-card {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+        .hover-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(99, 102, 241, 0.15), 0 8px 10px -6px rgba(99, 102, 241, 0.1);
+        }
+
+        .img-zoom-wrapper { overflow: hidden; }
+        .img-zoom-wrapper img { transition: transform 0.5s ease; }
+        .hover-card:hover .img-zoom-wrapper img { transform: scale(1.08); }
+    </style>
+</head>
+<body id="body-bg" class="bg-slate-50 text-slate-800 hero-bg">
+
+    <!-- Tombol Login Admin Floating -->
+    <div class="fixed top-4 right-4 z-50">
+        <button onclick="toggleAdminModal()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-full shadow-lg text-xs font-semibold transition transform hover:scale-105 flex items-center gap-2">
+            ⚙️ Admin
+        </button>
+    </div>
+
+    <!-- 1. HALAMAN HOME / OPENING -->
+    <section id="page-home" class="h-screen flex flex-col justify-center items-center text-center px-4 text-white hero-bg">
+        <div class="fade-in">
+            <span class="bg-indigo-500/30 border border-indigo-400/30 text-indigo-200 text-xs font-bold tracking-widest uppercase px-4 py-1.5 rounded-full mb-4 inline-block backdrop-blur-sm">Kenangan Angkatan Terbaik</span>
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-4 tracking-tight">Selamat Datang di <span class="text-indigo-400">Kelas 6B</span></h1>
+            <p class="text-base md:text-xl max-w-2xl mb-8 text-slate-300 font-light">Tempat di mana tawa, cerita, dan memori indah masa sekolah diabadikan selamanya.</p>
+            <button onclick="switchPage('struktur')" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-8 py-4 rounded-full shadow-2xl text-lg transition transform hover:scale-105 flex items-center gap-2 mx-auto">
+                Lihat Kelas Kami ✨
+            </button>
+        </div>
+    </section>
+
+    <!-- KONTEN UTAMA -->
+    <div id="main-content" class="hidden min-h-screen flex flex-col justify-between bg-slate-50">
+        <header class="glass-card shadow-sm sticky top-0 z-40 border-b border-slate-200/60">
+            <div class="max-w-6xl mx-auto px-6 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <h2 class="text-xl font-extrabold text-indigo-600 cursor-pointer hover:opacity-80 transition" onclick="switchPage('home')">🎓 Kelas 6B</h2>
+                <nav class="flex space-x-2 sm:space-x-6 text-sm font-semibold text-slate-600 overflow-x-auto">
+                    <button onclick="switchPage('home')" class="hover:text-indigo-600 hover:bg-indigo-50 transition px-3 py-1.5 rounded-lg">Home</button>
+                    <button onclick="switchPage('struktur')" class="hover:text-indigo-600 hover:bg-indigo-50 transition px-3 py-1.5 rounded-lg">Daftar Murid & Jabatan</button>
+                    <button onclick="switchPage('bersama')" class="hover:text-indigo-600 hover:bg-indigo-50 transition px-3 py-1.5 rounded-lg">Foto Bersama</button>
+                    <button onclick="switchPage('galeri')" class="hover:text-indigo-600 hover:bg-indigo-50 transition px-3 py-1.5 rounded-lg">Foto Kegiatan</button>
+                </nav>
+            </div>
+        </header>
+
+        <main class="flex-grow max-w-6xl w-full mx-auto px-6 py-12">
+            <!-- HALAMAN: DAFTAR MURID -->
+            <div id="section-struktur" class="page-section hidden">
+                <div class="text-center mb-12">
+                    <span class="text-indigo-600 font-bold tracking-widest uppercase text-xs bg-indigo-50 px-3 py-1 rounded-full">Anggota Kelas</span>
+                    <h3 class="text-3xl font-extrabold text-slate-900 mt-2">Daftar Murid & Jabatan Kelas 6B</h3>
+                    <p class="text-slate-500 mt-2 text-sm">Daftar lengkap seluruh murid beserta peran atau jabatan mereka di kelas</p>
+                </div>
+                <div id="struktur-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8"></div>
+            </div>
+
+            <!-- HALAMAN: FOTO BERSAMA -->
+            <div id="section-bersama" class="page-section hidden">
+                <div class="text-center mb-12">
+                    <span class="text-indigo-600 font-bold tracking-widest uppercase text-xs bg-indigo-50 px-3 py-1 rounded-full">Kebersamaan</span>
+                    <h3 class="text-3xl font-extrabold text-slate-900 mt-2">Foto Bersama Kelas 6B</h3>
+                    <p class="text-slate-500 mt-2 text-sm">Momen kebersamaan seluruh anggota kelas</p>
+                </div>
+                <div class="bg-white rounded-3xl shadow-lg border border-slate-100 overflow-hidden max-w-3xl mx-auto p-4 hover-card">
+                    <div class="img-zoom-wrapper rounded-2xl">
+                        <img id="foto-bersama-main" src="" alt="Foto Bersama" class="w-full h-96 object-cover rounded-2xl">
+                    </div>
+                    <p id="teks-foto-bersama" class="text-center font-bold text-slate-700 mt-4 text-lg">Keluarga Besar Kelas 6B</p>
+                </div>
+            </div>
+
+            <!-- HALAMAN: GALERI FOTO -->
+            <div id="section-galeri" class="page-section hidden">
+                <div class="text-center mb-12">
+                    <span class="text-indigo-600 font-bold tracking-widest uppercase text-xs bg-indigo-50 px-3 py-1 rounded-full">Dokumentasi</span>
+                    <h3 class="text-3xl font-extrabold text-slate-900 mt-2">Galeri Foto Kegiatan</h3>
+                    <p class="text-slate-500 mt-2 text-sm">Kumpulan foto aktivitas murid kelas 6B</p>
+                </div>
+                <div id="galeri-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8"></div>
+            </div>
+        </main>
+
+        <footer class="bg-slate-900 text-slate-400 text-center py-10 border-t border-slate-800">
+            <div class="mb-6">
+                <p class="text-sm font-semibold text-slate-300 mb-3">Ikuti keseharian kami di:</p>
+                <a href="https://www.tiktok.com/@class.six.b941" target="_blank" class="inline-flex items-center gap-2 bg-slate-800 hover:bg-black transition px-6 py-2 rounded-full text-white font-bold text-sm shadow-lg hover:scale-105 transform duration-300">
+                    @class.six.b941
+                </a>
+            </div>
+            <p class="text-sm font-medium">Dibuat dengan ❤️ untuk Kenangan Kelas 6B Terbaik. &copy; 2026</p>
+        </footer>
+    </div>
+
+    <!-- MODAL ADMIN -->
+    <div id="admin-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden z-50 flex justify-center items-center px-4">
+        <div class="bg-white w-full max-w-lg rounded-3xl p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto border border-slate-100">
+            <button onclick="toggleAdminModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 font-bold text-xl bg-slate-100 w-8 h-8 rounded-full flex items-center justify-center transition">×</button>
+            
+            <div id="login-form-container">
+                <h3 class="text-2xl font-bold mb-2 text-slate-900">🔐 Login Admin</h3>
+                <p class="text-sm text-slate-500 mb-6">Password default: <code>admin123</code></p>
+                <input type="password" id="admin-password" placeholder="Password" class="w-full bg-slate-50 border border-slate-200 px-4 py-3 rounded-xl mb-4 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                <button onclick="verifyAdmin()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-xl font-bold text-sm shadow-md transition">Masuk</button>
+            </div>
+
+            <div id="admin-dashboard" class="hidden space-y-6">
+                <h3 class="text-xl font-bold text-slate-900">🛠️ Dashboard Admin 6B</h3>
+                
+                <!-- Fitur Sync Cloud / Export / Import agar PC & HP Sinkron -->
+                <div class="p-4 bg-indigo-50 rounded-2xl border border-indigo-200">
+                    <h4 class="font-bold text-indigo-900 mb-1 text-sm">🔄 Sinkronisasi PC & HP</h4>
+                    <p class="text-xs text-indigo-700 mb-3">Karena berbasis file HTML offline, gunakan tombol ini untuk memindahkan data editan dari PC ke HP.</p>
+                    <div class="flex gap-2">
+                        <button onclick="exportData()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs px-3 py-2 rounded-xl font-bold flex-1 transition">📥 Unduh Data (Backup)</button>
+                        <label class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs px-3 py-2 rounded-xl font-bold flex-1 text-center cursor-pointer transition">
+                            📤 Muat Data (HP)
+                            <input type="file" id="import-file" accept=".json" onchange="importData(this)" class="hidden">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200">
+                    <h4 class="font-bold text-slate-800 mb-2 text-sm">Ganti Background Halaman Home</h4>
+                    <input type="file" id="admin-file-bg" accept="image/*" class="w-full text-xs mb-2">
+                    <button onclick="updateBackground()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs px-4 py-2 rounded-xl font-bold w-full transition">Simpan Background</button>
+                </div>
+
+                <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200">
+                    <h4 class="font-bold text-slate-800 mb-2 text-sm">Ganti Foto Bersama Kelas</h4>
+                    <input type="file" id="admin-file-bersama" accept="image/*" class="w-full text-xs mb-2">
+                    <button onclick="updateFotoBersama()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs px-4 py-2 rounded-xl font-bold w-full transition">Simpan Foto Bersama</button>
+                </div>
+
+                <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200">
+                    <h4 class="font-bold text-slate-800 mb-2 text-sm">Tambah Foto Kegiatan</h4>
+                    <input type="text" id="new-title" placeholder="Nama Kegiatan" class="w-full bg-white border border-slate-200 px-3 py-2 rounded-xl mb-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <input type="file" id="admin-file-galeri" accept="image/*" class="w-full text-xs mb-2">
+                    <button onclick="tambahFotoGaleri()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs px-4 py-2 rounded-xl font-bold w-full transition">Tambah ke Galeri</button>
+                </div>
+
+                <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200">
+                    <h4 class="font-bold text-slate-800 mb-2 text-sm">✏️ Edit / Hapus Foto Kegiatan</h4>
+                    <div id="admin-galeri-list" class="space-y-3"></div>
+                </div>
+
+                <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200">
+                    <h4 class="font-bold text-slate-800 mb-2 text-sm">➕ Tambah Murid & Jabatan Baru</h4>
+                    <input type="text" id="new-murid-nama" placeholder="Nama Murid" class="w-full bg-white border border-slate-200 px-3 py-2 rounded-xl mb-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <input type="text" id="new-murid-jabatan" placeholder="Jabatan / Peran" class="w-full bg-white border border-slate-200 px-3 py-2 rounded-xl mb-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <input type="file" id="admin-file-murid" accept="image/*" class="w-full text-xs mb-2">
+                    <button onclick="tambahMuridBaru()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs px-4 py-2 rounded-xl font-bold w-full transition">Tambah Murid</button>
+                </div>
+
+                <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200">
+                    <h4 class="font-bold text-slate-800 mb-2 text-sm">Edit / Hapus Daftar Murid & Jabatan</h4>
+                    <div id="admin-struktur-list" class="space-y-3"></div>
+                </div>
+
+                <button onclick="logoutAdmin()" class="w-full bg-rose-500 hover:bg-rose-600 text-white py-2 rounded-xl text-xs font-bold transition">Keluar Admin</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const defaultStruktur = [
+            { jabatan: "Ketua Kelas", nama: "Ahmad Fauzi", foto: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" },
+            { jabatan: "Wakil Ketua", nama: "Siti Rahma", foto: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80" },
+            { jabatan: "Sekretaris", nama: "Dewi Lestari", foto: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80" },
+            { jabatan: "Bendahara", nama: "Budi Santoso", foto: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" }
+        ];
+
+        const defaultGaleri = [
+            { title: "Kegiatan Belajar 1", foto: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=600&q=80" },
+            { title: "Kegiatan Belajar 2", foto: "https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?auto=format&fit=crop&w=600&q=80" }
+        ];
+
+        if (!localStorage.getItem('struktur6B')) localStorage.setItem('struktur6B', JSON.stringify(defaultStruktur));
+        if (!localStorage.getItem('galeri6B')) localStorage.setItem('galeri6B', JSON.stringify(defaultGaleri));
+        if (!localStorage.getItem('fotoBersama6B')) localStorage.setItem('fotoBersama6B', "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80");
+        
+        if (localStorage.getItem('bgHome6B')) {
+            const savedBg = `linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.75)), url('${localStorage.getItem('bgHome6B')}')`;
+            document.getElementById('page-home').style.backgroundImage = savedBg;
+        }
+
+        // Fitur Sinkronisasi Data (Export / Import JSON untuk Pindah ke HP)
+        function exportData() {
+            const data = {
+                struktur6B: localStorage.getItem('struktur6B'),
+                galeri6B: localStorage.getItem('galeri6B'),
+                fotoBersama6B: localStorage.getItem('fotoBersama6B'),
+                bgHome6B: localStorage.getItem('bgHome6B')
+            };
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(data));
+            const dlAnchorElem = document.createElement('a');
+            dlAnchorElem.setAttribute("href", dataStr);
+            dlAnchorElem.setAttribute("download", "data_kelas_6b.json");
+            dlAnchorElem.click();
+        }
+
+        function importData(element) {
+            const file = element.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if(data.struktur6B) localStorage.setItem('struktur6B', data.struktur6B);
+                    if(data.galeri6B) localStorage.setItem('galeri6B', data.galeri6B);
+                    if(data.fotoBersama6B) localStorage.setItem('fotoBersama6B', data.fotoBersama6B);
+                    if(data.bgHome6B) localStorage.setItem('bgHome6B', data.bgHome6B);
+                    alert('Data berhasil dimuat! Website di HP Anda sekarang sama persis dengan di PC.');
+                    location.reload();
+                } catch(err) {
+                    alert('Format file salah!');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function switchPage(pageId) {
+            const homeSec = document.getElementById('page-home');
+            const mainCont = document.getElementById('main-content');
+            const bodyEl = document.getElementById('body-bg');
+            
+            if (pageId === 'home') {
+                homeSec.classList.remove('hidden');
+                mainCont.classList.add('hidden');
+                bodyEl.classList.add('hero-bg');
+                return;
+            }
+
+            homeSec.classList.add('hidden');
+            mainCont.classList.remove('hidden');
+            bodyEl.classList.remove('hero-bg');
+
+            document.querySelectorAll('.page-section').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('fade-in');
+            });
+            
+            const targetSection = document.getElementById(`section-${pageId}`);
+            targetSection.classList.remove('hidden');
+            void targetSection.offsetWidth; 
+            targetSection.classList.add('fade-in');
+
+            renderWebsite();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderWebsite() {
+            const struktur = JSON.parse(localStorage.getItem('struktur6B'));
+            const galeri = JSON.parse(localStorage.getItem('galeri6B'));
+            const fotoBersama = localStorage.getItem('fotoBersama6B');
+
+            document.getElementById('foto-bersama-main').src = fotoBersama;
+
+            let sHTML = '';
+            struktur.forEach(item => {
+                sHTML += `
+                    <div class="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden text-center p-6 hover-card">
+                        <div class="w-28 h-28 mx-auto mb-4 overflow-hidden rounded-full border-4 border-indigo-50 shadow-inner">
+                            <img src="${item.foto}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                        </div>
+                        <h4 class="font-bold text-lg text-slate-900">${item.nama}</h4>
+                        <span class="inline-block bg-indigo-50 text-indigo-600 text-xs font-bold px-3.5 py-1.5 rounded-full mt-2">${item.jabatan}</span>
+                    </div>
+                `;
+            });
+            document.getElementById('struktur-grid').innerHTML = sHTML;
+
+            let gHTML = '';
+            galeri.forEach(item => {
+                gHTML += `
+                    <div class="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden hover-card">
+                        <div class="img-zoom-wrapper h-56">
+                            <img src="${item.foto}" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-4 text-center">
+                            <h4 class="font-bold text-slate-800 text-sm">${item.title}</h4>
+                        </div>
+                    </div>
+                `;
+            });
+            document.getElementById('galeri-grid').innerHTML = gHTML;
+        }
+
+        function toggleAdminModal() { document.getElementById('admin-modal').classList.toggle('hidden'); }
+        function verifyAdmin() {
+            if (document.getElementById('admin-password').value === 'admin123') {
+                document.getElementById('login-form-container').classList.add('hidden');
+                document.getElementById('admin-dashboard').classList.remove('hidden');
+                renderAdminStrukturList();
+                renderAdminGaleriList();
+            } else { alert('Password salah!'); }
+        }
+        function logoutAdmin() {
+            document.getElementById('login-form-container').classList.remove('hidden');
+            document.getElementById('admin-dashboard').classList.add('hidden');
+            toggleAdminModal();
+            renderWebsite();
+        }
+
+        function convertImageToBase64(fileInput, callback) {
+            const file = fileInput.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) { callback(e.target.result); };
+            reader.readAsDataURL(file);
+        }
+
+        function updateBackground() {
+            const fileInput = document.getElementById('admin-file-bg');
+            convertImageToBase64(fileInput, function(base64) {
+                localStorage.setItem('bgHome6B', base64);
+                const newBgStyle = `linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.75)), url('${base64}')`;
+                document.getElementById('page-home').style.backgroundImage = newBgStyle;
+                alert('Background berhasil diubah!');
+            });
+        }
+
+        function updateFotoBersama() {
+            const fileInput = document.getElementById('admin-file-bersama');
+            convertImageToBase64(fileInput, function(base64) {
+                localStorage.setItem('fotoBersama6B', base64);
+                alert('Foto bersama berhasil diubah!');
+                renderWebsite();
+            });
+        }
+
+        function tambahFotoGaleri() {
+            const title = document.getElementById('new-title').value;
+            const fileInput = document.getElementById('admin-file-galeri');
+            if (!title || fileInput.files.length === 0) { alert('Isi judul dan pilih foto!'); return; }
+
+            convertImageToBase64(fileInput, function(base64) {
+                let galeri = JSON.parse(localStorage.getItem('galeri6B'));
+                galeri.push({ title, foto: base64 });
+                localStorage.setItem('galeri6B', JSON.stringify(galeri));
+                document.getElementById('new-title').value = '';
+                fileInput.value = '';
+                alert('Foto kegiatan berhasil ditambahkan!');
+                renderWebsite();
+                renderAdminGaleriList();
+            });
+        }
+
+        function renderAdminGaleriList() {
+            const galeri = JSON.parse(localStorage.getItem('galeri6B'));
+            let listHTML = '';
+            galeri.forEach((item, index) => {
+                listHTML += `
+                    <div class="p-3 border rounded-xl bg-white text-xs space-y-2">
+                        <div class="flex items-center gap-3">
+                            <img src="${item.foto}" class="w-10 h-10 object-cover rounded-lg border">
+                            <div class="flex-1">
+                                <label class="font-semibold text-slate-500 text-[10px]">Nama Kegiatan:</label>
+                                <input type="text" id="edit-galeri-title-${index}" value="${item.title}" class="w-full border px-2 py-1 rounded">
+                            </div>
+                        </div>
+                        <input type="file" id="edit-galeri-file-${index}" class="w-full text-[10px]">
+                        <div class="flex gap-2">
+                            <button onclick="simpanGaleri(${index})" class="bg-indigo-600 text-white px-3 py-1.5 rounded font-bold flex-1 hover:bg-indigo-700 transition">Simpan</button>
+                            <button onclick="hapusGaleri(${index})" class="bg-rose-500 text-white px-3 py-1.5 rounded font-bold hover:bg-rose-600 transition">Hapus</button>
+                        </div>
+                    </div>
+                `;
+            });
+            document.getElementById('admin-galeri-list').innerHTML = listHTML;
+        }
+
+        function simpanGaleri(index) {
+            let galeri = JSON.parse(localStorage.getItem('galeri6B'));
+            galeri[index].title = document.getElementById(`edit-galeri-title-${index}`).value;
+            const fileInput = document.getElementById(`edit-galeri-file-${index}`);
+
+            if (fileInput.files.length > 0) {
+                convertImageToBase64(fileInput, function(base64) {
+                    galeri[index].foto = base64;
+                    localStorage.setItem('galeri6B', JSON.stringify(galeri));
+                    alert('Foto kegiatan diperbarui!');
+                    renderWebsite();
+                    renderAdminGaleriList();
+                });
+            } else {
+                localStorage.setItem('galeri6B', JSON.stringify(galeri));
+                alert('Foto kegiatan diperbarui!');
+                renderWebsite();
+                renderAdminGaleriList();
+            }
+        }
+
+        function hapusGaleri(index) {
+            if (confirm('Hapus foto kegiatan ini?')) {
+                let galeri = JSON.parse(localStorage.getItem('galeri6B'));
+                galeri.splice(index, 1);
+                localStorage.setItem('galeri6B', JSON.stringify(galeri));
+                alert('Dihapus!');
+                renderWebsite();
+                renderAdminGaleriList();
+            }
+        }
+
+        function tambahMuridBaru() {
+            const nama = document.getElementById('new-murid-nama').value;
+            const jabatan = document.getElementById('new-murid-jabatan').value;
+            const fileInput = document.getElementById('admin-file-murid');
+            
+            if (!nama || !jabatan || fileInput.files.length === 0) { 
+                alert('Isi nama, jabatan, dan pilih foto!'); 
+                return; 
+            }
+
+            convertImageToBase64(fileInput, function(base64) {
+                let struktur = JSON.parse(localStorage.getItem('struktur6B'));
+                struktur.push({ nama, jabatan, foto: base64 });
+                localStorage.setItem('struktur6B', JSON.stringify(struktur));
+                document.getElementById('new-murid-nama').value = '';
+                document.getElementById('new-murid-jabatan').value = '';
+                fileInput.value = '';
+                alert('Murid baru berhasil ditambahkan!');
+                renderWebsite();
+                renderAdminStrukturList();
+            });
+        }
+
+        function renderAdminStrukturList() {
+            const struktur = JSON.parse(localStorage.getItem('struktur6B'));
+            let listHTML = '';
+            struktur.forEach((item, index) => {
+                listHTML += `
+                    <div class="p-3 border rounded-xl bg-white text-xs space-y-2">
+                        <div class="flex items-center gap-3">
+                            <img src="${item.foto}" class="w-10 h-10 object-cover rounded-full border">
+                            <div class="flex-1">
+                                <label class="font-semibold text-slate-500 text-[10px]">Nama:</label>
+                                <input type="text" id="edit-nama-${index}" value="${item.nama}" class="w-full border px-2 py-1 rounded mb-1">
+                                <label class="font-semibold text-slate-500 text-[10px]">Jabatan:</label>
+                                <input type="text" id="edit-jabatan-${index}" value="${item.jabatan}" class="w-full border px-2 py-1 rounded">
+                            </div>
+                        </div>
+                        <input type="file" id="edit-file-${index}" class="w-full text-[10px]">
+                        <div class="flex gap-2">
+                            <button onclick="simpanStruktur(${index})" class="bg-indigo-600 text-white px-3 py-1.5 rounded font-bold flex-1 hover:bg-indigo-700 transition">Simpan</button>
+                            <button onclick="hapusMurid(${index})" class="bg-rose-500 text-white px-3 py-1.5 rounded font-bold hover:bg-rose-600 transition">Hapus</button>
+                        </div>
+                    </div>
+                `;
+            });
+            document.getElementById('admin-struktur-list').innerHTML = listHTML;
+        }
+
+        function simpanStruktur(index) {
+            let struktur = JSON.parse(localStorage.getItem('struktur6B'));
+            struktur[index].nama = document.getElementById(`edit-nama-${index}`).value;
+            struktur[index].jabatan = document.getElementById(`edit-jabatan-${index}`).value;
+            const fileInput = document.getElementById(`edit-file-${index}`);
+
+            if (fileInput.files.length > 0) {
+                convertImageToBase64(fileInput, function(base64) {
+                    struktur[index].foto = base64;
+                    localStorage.setItem('struktur6B', JSON.stringify(struktur));
+                    alert('Data diperbarui!');
+                    renderWebsite();
+                    renderAdminStrukturList();
+                });
+            } else {
+                localStorage.setItem('struktur6B', JSON.stringify(struktur));
+                alert('Data diperbarui!');
+                renderWebsite();
+                renderAdminStrukturList();
+            }
+        }
+
+        function hapusMurid(index) {
+            if (confirm('Hapus murid ini?')) {
+                let struktur = JSON.parse(localStorage.getItem('struktur6B'));
+                struktur.splice(index, 1);
+                localStorage.setItem('struktur6B', JSON.stringify(struktur));
+                alert('Dihapus!');
+                renderWebsite();
+                renderAdminStrukturList();
+            }
+        }
+    </script>
+</body>
+</html>
